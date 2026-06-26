@@ -137,10 +137,6 @@ PRODUCT_PACKAGES += \
 # Face unlock
 TARGET_FACE_UNLOCK_SUPPORTED := true
 
-# Fastbootd
-PRODUCT_PACKAGES += \
-    fastbootd
-
 # Fingerprint
 PRODUCT_PACKAGES += \
     android.hardware.biometrics.fingerprint-service.xiaomi
