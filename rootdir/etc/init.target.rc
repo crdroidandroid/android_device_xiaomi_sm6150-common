@@ -227,3 +227,16 @@ service vendor.nv_mac /vendor/bin/nv_mac
     user system
     group system inet net_admin wifi net_raw
     oneshot
+
+on boot
+    # Awinic LRA haptic sysfs permissions
+    chown system system /sys/bus/i2c/drivers/awinic_haptic/2-005a/f0_save
+    chown system system /sys/bus/i2c/drivers/awinic_haptic/2-005a/osc_save
+    chown system system /sys/devices/platform/soc/a8c000.i2c/i2c-2/2-005a/activate
+    chown system system /sys/devices/platform/soc/a8c000.i2c/i2c-2/2-005a/duration
+    chown system system /sys/devices/platform/soc/a8c000.i2c/i2c-2/2-005a/index
+    chown system system /sys/devices/platform/soc/a8c000.i2c/i2c-2/2-005a/rtp
+    chown system system /sys/devices/platform/soc/a8c000.i2c/i2c-2/2-005a/gain
+    chown system system /sys/devices/platform/soc/a8c000.i2c/i2c-2/2-005a/state
+    chown system system /sys/devices/platform/soc/a8c000.i2c/i2c-2/2-005a/loop
+    chown system system /sys/devices/platform/soc/a8c000.i2c/i2c-2/2-005a/seq
