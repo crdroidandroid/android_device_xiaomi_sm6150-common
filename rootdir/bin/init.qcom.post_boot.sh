@@ -171,6 +171,7 @@ case "$soc_id" in
     echo 4-5     > /dev/cpuset/background/cpus
     echo 2-5     > /dev/cpuset/system-background/cpus
     echo 2-5     > /dev/cpuset/restricted/cpus
+    echo 0-7     > /dev/cpuset/surfaceflinger/cpus
 
     # Enable idle state listener
     echo 1 > /sys/class/drm/card0/device/idle_encoder_mask
@@ -279,6 +280,7 @@ case "$soc_id" in
     echo 4-5     > /dev/cpuset/background/cpus
     echo 2-5     > /dev/cpuset/system-background/cpus
     echo 2-5     > /dev/cpuset/restricted/cpus
+    echo 0-7     > /dev/cpuset/surfaceflinger/cpus
 
     # Enable idle state listener
     echo 1 > /sys/class/drm/card0/device/idle_encoder_mask

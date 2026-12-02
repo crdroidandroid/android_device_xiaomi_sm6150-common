@@ -205,9 +205,9 @@ $(call soong_config_set_bool,libion,legacy_impl,true)
 # Task profiles
 # Override CompactFull (4.14 lacks memory.reclaim / process_madvise) and
 # move SFMainPolicy/SFRenderEnginePolicy off the little-core system-background
-# cpuset. Install under system_ext so libprocessgroup loads it last.
+# cpuset. Install under vendor so libprocessgroup actually loads it.
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/power/task_profiles.json:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/task_profiles.json
+    $(LOCAL_PATH)/configs/power/task_profiles.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json
 
 # IRSC
 PRODUCT_COPY_FILES += \
