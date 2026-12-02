@@ -203,13 +203,11 @@ PRODUCT_PACKAGES += \
 $(call soong_config_set_bool,libion,legacy_impl,true)
 
 # Task profiles
-# Override only CompactFull: compactAllSystem() applies it to every process,
-# including the ones without a per-pid cgroup, where reading memory.current
-# can only fail. This kernel (4.14) has neither memory.reclaim (5.19+) nor
-# process_madvise(2) (5.10+), so the profile has nothing to do anyway.
-# CompactAnon/CompactFile are left untouched.
+# Override CompactFull (4.14 lacks memory.reclaim / process_madvise) and
+# move SFMainPolicy/SFRenderEnginePolicy off the little-core system-background
+# cpuset. Install under system_ext so libprocessgroup loads it last.
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/task_profiles.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json
+    $(LOCAL_PATH)/configs/power/task_profiles.json:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/task_profiles.json
 
 # IRSC
 PRODUCT_COPY_FILES += \
